@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Programmed Love - KAYL</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .ai_love_word {
+            color: #ff69b4;
+            font-size: 1.2rem;
+            font-family: Arial, sans-serif;
+            position: absolute;
+            text-shadow: 0 0 10px #ff1b89;
+            white-space: nowrap;
+            opacity: 0;
+            /* Smooth appearing animation */
+            animation: heart-anim 4s infinite linear;
+        }
+
+        @keyframes heart-anim {
+            0% { opacity: 0; transform: translate3d(0, 0, 0); }
+            50% { opacity: 1; transform: translate3d(var(--x), var(--y), var(--z)); }
+            100% { opacity: 0; transform: translate3d(var(--x), var(--y), var(--z)); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="heart-container"></div>
+
+    <script>
+        const container = document.getElementById('heart-container');
+        const wordsCount = 100; // Number of "I love kayl" labels
+
+        for (let i = 0; i < wordsCount; i++) {
+            const span = document.createElement('span');
+            span.className = 'ai_love_word';
+            span.innerText = 'I love kayl';
+            
+            // Mathematical heart shape formula
+            const t = (i / wordsCount) * 2 * Math.PI;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            
+            // Scaling the heart and adding some 3D depth (z)
+            const scale = 15; 
+            const z = Math.random() * 100 - 50;
+
+            span.style.setProperty('--x', `${x * scale}px`);
+            span.style.setProperty('--y', `${y * scale}px`);
+            span.style.setProperty('--z', `${z}px`);
+            
+            // Staggering the animation start
+            span.style.animationDelay = `${Math.random() * 4}s`;
+
+            container.appendChild(span);
+        }
+    </script>
+</body>
+</html>
